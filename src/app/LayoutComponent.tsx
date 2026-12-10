@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion"
 import { PropsWithChildren } from "react"
 import Navbar from "./Navbar"
+import Footer from "./Footer"
 import { AppContextProvider } from "@/contexts/appContext"
 
 export default function LayoutComponent({ children }: PropsWithChildren) {
@@ -12,6 +13,7 @@ export default function LayoutComponent({ children }: PropsWithChildren) {
                 <AppContextProvider>
                     <Navbar />
                     {children}
+                    <Footer />
                 </AppContextProvider>
             </motion.div>
         </AnimatePresence>
