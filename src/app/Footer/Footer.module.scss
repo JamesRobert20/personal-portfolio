@@ -1,0 +1,16 @@
+@import '../main';
+
+.footer {
+    width: 100%;
+    padding: 16px 24px;
+    text-align: center;
+    background-color: $backgroundColor;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.copyright {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.03em;
+}

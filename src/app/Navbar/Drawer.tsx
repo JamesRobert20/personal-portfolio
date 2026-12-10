@@ -14,9 +14,9 @@ import { Open_Sans } from "next/font/google";
 
 const open_sans = Open_Sans({ subsets: ["latin"] });
 
-const MenuIconButton = ({ onClick }: { onClick: () => void }) => {
+const MenuIconButton = ({ onClick, ariaLabel }: { onClick: () => void; ariaLabel: string }) => {
     return (
-        <IconButton onClick={onClick} sx={{ padding: '4px' }}>
+        <IconButton onClick={onClick} sx={{ padding: '4px' }} aria-label={ariaLabel}>
             <MenuIcon 
                 htmlColor='grey' 
                 sx={{ cursor: 'pointer', fontSize: '32px' }} 
@@ -85,7 +85,7 @@ export default function Drawer() {
     return (
         <>
             <div style={{ height: '100%', display: 'flex', alignItems: 'center' }}>
-                <MenuIconButton onClick={openDrawer} />
+                <MenuIconButton onClick={openDrawer} ariaLabel="Open menu" />
             </div>
             <SwipeableDrawer 
                 anchor={"left"} className={styles.swipeableDrawer}
@@ -95,7 +95,7 @@ export default function Drawer() {
                 <Box sx={{ width: 190 }} role="presentation">
                     <main className={styles.menuTop}>
                         <div className={styles.innerContainer}>
-                            <MenuIconButton onClick={closeDrawer} />
+                            <MenuIconButton onClick={closeDrawer} ariaLabel="Close menu" />
                             <div onClick={() => changeToPage('')}><Logo /></div>
                         </div>
                     </main>
